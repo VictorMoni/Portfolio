@@ -34,9 +34,9 @@
 }
 html[data-theme="light"] {
   color-scheme: light;
-  --background: #dcdedc;
-  --surface: #eceeeb;
-  --border: #bdc4c2;
+  --background: #f4f7fa;
+  --surface: #ffffff;
+  --border: #d6dfe7;
   --text: #202b30;
   --muted: #4c5a61;
   --primary: #23627e;

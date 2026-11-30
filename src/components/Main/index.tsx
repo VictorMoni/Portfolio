@@ -1,5 +1,5 @@
 import { useLanguage } from '../../i18n';
-import { ArrowUpRight, Github, Linkedin, MessageCircle } from 'lucide-react';
+import { FileText, FolderOpen, Github, Linkedin, MessageCircle } from 'lucide-react';
 import styled, { keyframes } from 'styled-components';
 import banner from '../../assets/hero/main-banner.webp';
 import About from '../About';
@@ -29,15 +29,15 @@ export const Main = () => {
         </p>
         <p className="summary">{t("I develop software solutions with a practical business mindset, while expanding my knowledge of cloud and security.")}</p>
         <div className="actions">
-          <a className="primary-action" href="#projects">{t("Explore projects")}<ArrowUpRight size={17} aria-hidden="true" /></a>
-          <a className="secondary-action" href={resumes[language]} target="_blank" rel="noopener noreferrer">{t("Resume")}<ArrowUpRight size={16} aria-hidden="true" /></a>
+          <a className="primary-action" href="#projects">{t("Explore projects")}<FolderOpen size={17} aria-hidden="true" /></a>
+          <a className="secondary-action" href={resumes[language]} target="_blank" rel="noopener noreferrer">{t("Resume")}<FileText size={16} aria-hidden="true" /></a>
         </div>
         <div className="socials">
           <a href="https://github.com/victormoni" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><Github size={19} /></a>
           <a href="https://www.linkedin.com/in/victormoni" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><Linkedin size={19} /></a>
           <a href="https://wa.me/5511943936479" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><MessageCircle size={19} /></a>
           <span aria-hidden="true" />
-          <a className="contact" href="#socialmedia">{t("Contact me")}<ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a className="contact" href="#socialmedia">{t("Contact me")}</a>
         </div>
       </div>
       <div className="hero-art" aria-hidden="true" />
@@ -86,7 +86,7 @@ const Introduction = styled.main`
     background: linear-gradient(transparent, var(--background)); z-index: -1;
   }
   .info { max-width: 650px; }
-  .eyebrow { color: var(--primary-light); font-size: 10px; font-weight: 600; letter-spacing: .18em; margin-bottom: 24px; line-height: 1.8; }
+  .eyebrow { color: var(--primary-light); font-size: 12px; font-weight: 600; letter-spacing: .18em; margin-bottom: 24px; line-height: 1.8; }
   h1 { font-size: clamp(52px, 7vw, 88px); line-height: 1.05; letter-spacing: -.06em; font-weight: 700; }
   .role {
     position: relative;
@@ -128,64 +128,65 @@ const Introduction = styled.main`
   .socials { display: flex; align-items: center; gap: 8px; margin-top: 32px; }
   .socials a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--muted); transition: var(--control-transition); &:hover { color: var(--text); } }
   .socials > span { width: 1px; height: 18px; background: var(--border); margin: 0 12px; }
-  .socials .contact { gap: 8px; font-size: 13px; }
+  .socials .contact { gap: 8px; font-size: 14px; }
 
-  .hero-art { display: none; }
+
+  /* Shared geometry keeps the artwork stable when switching themes. */
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 56px;
+  min-height: auto;
+  padding: 152px var(--page-gutter) 76px;
+  &::before, &::after { display: none; }
+  .info { max-width: 100%; min-width: 0; }
+  h1 { font-size: clamp(48px, 5.5vw, 78px); }
+  .eyebrow { letter-spacing: .14em; }
+  .socials { margin-top: 24px; }
+  .hero-art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 6 / 5;
+    border-radius: 20px;
+    border: 1px solid rgba(121,188,229,.2);
+    background: linear-gradient(145deg, rgba(10,24,37,.06), rgba(10,24,37,.3)), url(${banner}) 64% center / cover;
+    box-shadow: 0 20px 55px rgba(0,0,0,.28), 0 0 40px rgba(61,121,158,.06);
+    overflow: hidden;
+  }
+  .hero-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+    pointer-events: none;
+  }
   html[data-theme="light"] & {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 56px;
-    min-height: auto;
-    padding-top: 152px;
-    padding-bottom: 76px;
-    &::before, &::after { display: none; }
-    .info { max-width: 100%; min-width: 0; }
-    h1 { font-size: clamp(48px, 5.5vw, 78px); }
     .hero-art {
-      display: block;
-      width: 100%;
-      min-height: 390px;
-      align-self: stretch;
-      border-radius: 18px;
-      border: 1px solid rgba(32,43,48,.12);
-      background: url(${banner}) 64% center / cover;
+      border-color: rgba(32,43,48,.12);
       box-shadow: 0 16px 40px rgba(25,38,45,.13);
     }
     .secondary-action { background: transparent; border-color: #a3afb2; }
-    .eyebrow { letter-spacing: .14em; }
-    .socials { margin-top: 24px; }
-    @media (max-width: 1000px) {
-      gap: 28px;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-      h1 { font-size: clamp(42px, 6vw, 62px); }
-    }
-    @media (max-width: 760px) {
-      grid-template-columns: 1fr;
-      gap: 36px;
-      padding-top: 108px;
-      padding-bottom: 48px;
-      h1 { font-size: clamp(48px, 9vw, 68px); }
-      .hero-art { min-height: 0; aspect-ratio: 16 / 9; background-position: center 55%; }
-    }
   }
-
-  @media (max-width: 900px) {
-    html[data-theme="light"] &::before {
-      background-image: linear-gradient(90deg, rgba(197,208,218,.94), rgba(197,208,218,.88) 72%, rgba(197,208,218,.35)), url(${banner});
-    }
+  @media (max-width: 1000px) {
+    gap: 28px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    h1 { font-size: clamp(42px, 6vw, 62px); }
+  }
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-top: 108px;
+    padding-bottom: 48px;
+    h1 { font-size: clamp(48px, 9vw, 68px); }
+    .hero-art { aspect-ratio: 16 / 9; background-position: center 55%; }
   }
   @media (max-width: 600px) {
-    min-height: auto;
-    padding-top: 108px;
-    padding-bottom: var(--section-space);
     padding-inline: 20px;
-    .info { width: 100%; min-width: 0; }
-    h1, html[data-theme="light"] & h1 {
-      font-size: clamp(44px, 12vw, 56px);
-      letter-spacing: -.035em;
-    }
-    &::before { background-position: 60% center; opacity: .3; }
+    h1 { font-size: clamp(44px, 12vw, 56px); letter-spacing: -.035em; }
     .eyebrow { max-width: 260px; }
-    .summary { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .role-typing { animation: none; width: 100%; }
+    .role-typing::after { display: none; }
   }
 `;
