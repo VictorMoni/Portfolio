@@ -49,7 +49,7 @@ export default function Header(){
                             aria-current={activeSection === id ? "location" : undefined}
                             $active={activeSection === id}
                         >
-                            <Icon size={18} aria-hidden="true" />
+                            <Icon size={18} aria-hidden="true" /><span className="nav-label">{t(label)}</span>
                         </NavItem>
                         <TooltipText aria-hidden="true">{t(label)}</TooltipText>
                     </TooltipWrapper>
@@ -107,8 +107,8 @@ export const TooltipWrapper = styled.div`
   position: relative;
   display: inline-block;
 
-  &:hover span,
-  &:focus-within span {
+  &:hover > span,
+  &:focus-within > span {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
@@ -135,6 +135,8 @@ export const NavItem = styled.a<NavItemProps>`
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  .nav-label { font-size: 14px; white-space: nowrap; }
+  @media (max-width: 1100px) { .nav-label { display: none; } }
   padding:0.8rem;
   border-radius:8px;
   transition: var(--control-transition);

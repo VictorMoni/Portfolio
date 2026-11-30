@@ -130,7 +130,7 @@ const SectionTransition = styled.div`
 `;
 
 const FooterContainer = styled.footer`
-background:var(--background); color:var(--text); min-height:100vh; min-height:100svh; padding:var(--section-space) 0 40px; position:relative; border-top:1px solid var(--border);
+background:var(--background); color:var(--text); padding:var(--section-space) 0 40px; position:relative; border-top:1px solid var(--border);
 `;
 
 const FooterContent = styled.div`
@@ -183,8 +183,9 @@ const SocialGrid = styled.div`
 `;
 
 const SocialLink = styled.a`
+  &:hover { transform: translateY(-3px); }
   &.github img, &.dailydev img { filter: var(--mono-icon-filter); }
-display:flex; align-items:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:24px; color:var(--text); transition: var(--control-transition); &:hover { border-color:#3d617b; background:var(--hover-surface); } img { width:32px; height:32px; object-fit:contain; margin-right:16px; } .social-info { display:flex; flex-direction:column; min-width:0; } .social-name { font-size:16px; font-weight:600; margin-bottom:4px; } .social-desc { font-size:13px; color:var(--muted); }
+display:flex; align-items:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:24px; color:var(--text); transition: var(--control-transition); &:hover { border-color:#3d617b; background:var(--hover-surface); } img { width:32px; height:32px; object-fit:contain; margin-right:16px; } .social-info { display:flex; flex-direction:column; min-width:0; } .social-name { font-size:16px; font-weight:600; margin-bottom:4px; } .social-desc { font-size:14px; color:var(--muted); }
 `;
 
 const FooterBottom = styled.div`
