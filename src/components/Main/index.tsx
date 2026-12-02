@@ -185,8 +185,4 @@ const Introduction = styled.main`
     h1 { font-size: clamp(44px, 12vw, 56px); letter-spacing: -.035em; }
     .eyebrow { max-width: 260px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .role-typing { animation: none; width: 100%; }
-    .role-typing::after { display: none; }
-  }
 `;
